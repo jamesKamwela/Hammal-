@@ -519,4 +519,5 @@ public partial class AddClientViewModel : ObservableObject
     }
 
 
+
 }

@@ -19,7 +19,7 @@ namespace ResearchApp
         public static string WorkRecordDatabasePath =>
             Path.Combine(FileSystem.AppDataDirectory, WorkRecordDatabaseFilename);
 
-      
+
 
         // SQLite connection flags
         public const SQLiteOpenFlags Flags =

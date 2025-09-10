@@ -1,3 +1,4 @@
+
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -43,7 +44,8 @@ namespace ResearchApp.ViewModels
 
             _logger.LogDebug("Setting up MessagingCenter subscription...");
             MessagingCenter.Subscribe<PendingJobsViewModel, WorkRecord>(this, "WorkRecordSaved",
-                async (sender, updatedRecord) => {
+                async (sender, updatedRecord) =>
+                {
                     _logger.LogDebug("WorkRecordSaved message received, reloading data...");
                     await LoadEmployeeStatsAsync();
                 });
@@ -76,12 +78,12 @@ namespace ResearchApp.ViewModels
         [ObservableProperty]
         private List<WorkRecord> _workRecords = new List<WorkRecord>();
 
-     
+
 
         // Change this to ObservableCollection for better UI binding
         public ObservableCollection<EmployeeCompletionStats> EmployeeStats { get; set; }
 
-        [ObservableProperty] private int _totalEmployees ;
+        [ObservableProperty] private int _totalEmployees;
 
         public List<string> PeriodOptions { get; } = new List<string>
         {
@@ -129,7 +131,7 @@ namespace ResearchApp.ViewModels
 
                 // Get all employee-workrecord relationships
                 Debug.WriteLine("Fetching employee-workrecord relationships...");
-                var allEmployeeWorkRecords = await _workRecordDatabaseService.GetEmployeeWorkRecordsByWorkDateRangeAsync(startDate,endDate);
+                var allEmployeeWorkRecords = await _workRecordDatabaseService.GetEmployeeWorkRecordsByWorkDateRangeAsync(startDate, endDate);
 
                 // Group by employee ID and filter to only include our completed work records
                 var employeeGroups = allEmployeeWorkRecords?

@@ -6,65 +6,62 @@
     xmlns:views="clr-namespace:ResearchApp.Views"
     xmlns:local="clr-namespace:ResearchApp">
 
-    <!-- Home Page -->
-    <ShellContent Route="home" ContentTemplate="{DataTemplate local:MainPage}" />
+	<!-- Home Page -->
+	<ShellContent Route="home" ContentTemplate="{DataTemplate local:MainPage}" />
 
-    <!-- Dashboard -->
-    <FlyoutItem Title="Dashboard">
-        <ShellContent
+	<!-- Dashboard -->
+	<FlyoutItem Title="Dashboard">
+		<ShellContent
             Title="Dashboard"
             ContentTemplate="{DataTemplate views:Dashboard}"
             Route="Dashboard" />
-    </FlyoutItem>
-    
-    
-    <FlyoutItem Title="iş işlemleri">
-        <ShellContent
+	</FlyoutItem>
+
+	<FlyoutItem Title="iş işlemleri">
+		<ShellContent
            Title="iş işlemleri"
            ContentTemplate="{DataTemplate views:TestTabbedPage}"
            Route="TestTabbedPage" />
-    </FlyoutItem> 
-   
-    <!-- Profile -->
-    <FlyoutItem Title="Profile">
-        <ShellContent
+	</FlyoutItem>
+
+	<!-- Profile -->
+	<FlyoutItem Title="Profile">
+		<ShellContent
             Title="Profile"
             ContentTemplate="{DataTemplate views:Profile}"
             Route="Profile" />
-    </FlyoutItem>
-    <!-- Data -->
-    <FlyoutItem Title="Data">
-        <Tab>
-
-            <ShellContent
+	</FlyoutItem>
+	<!-- Data -->
+	<FlyoutItem Title="Data">
+		<Tab>
+			<ShellContent
                 Title="Add New Client"
                 ContentTemplate="{DataTemplate views:AddClient}"
                 Route="AddClient" />
-            <ShellContent
+			<ShellContent
                 Title="Add New Employee"
                 ContentTemplate="{DataTemplate views:AddEmployee}"
                 Route="AddEmployee" />
-            <ShellContent
+			<ShellContent
                 Title="Contacts"
                 ContentTemplate="{DataTemplate views:DirectoryPage}"
                 Route="directory" />
-        </Tab>
-    </FlyoutItem>
+		</Tab>
+	</FlyoutItem>
 
-    <!-- Settings -->
-    <FlyoutItem Title="Settings">
-        <ShellContent
+	<!-- Settings -->
+	<FlyoutItem Title="Settings">
+		<ShellContent
             Title="Settings"
             ContentTemplate="{DataTemplate views:Settings}"
             Route="Settings" />
-    </FlyoutItem>
+	</FlyoutItem>
 
-    <!-- Logout -->
-    <FlyoutItem Title="Logout">
-        <ShellContent
+	<!-- Logout -->
+	<FlyoutItem Title="Logout">
+		<ShellContent
             Title="Logout"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="Logout" />
-    </FlyoutItem>
-
+	</FlyoutItem>
 </Shell>

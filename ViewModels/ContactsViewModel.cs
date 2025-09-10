@@ -598,4 +598,5 @@ namespace ResearchApp.ViewModels
             public string FilterType { get; set; } = string.Empty;
         }
     }
+
 #endregion

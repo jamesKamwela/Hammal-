@@ -1,3 +1,4 @@
+
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -19,7 +20,7 @@ using System.Timers;
 
 namespace ResearchApp.ViewModels
 {
-    public partial class WorkEntryViewModel : ObservableValidator 
+    public partial class WorkEntryViewModel : ObservableValidator
     {
         private readonly IWorkRecordDatabaseService _workRecordDatabaseService;
         private readonly ILogger<WorkEntryViewModel> _logger;
@@ -27,25 +28,25 @@ namespace ResearchApp.ViewModels
         private readonly IEmployeeDatabaseService _employeeDatabaseService;
         private readonly ITabNavigationHelper _tabNavigator;
 
-        
+
         public WorkEntryViewModel(
             IWorkRecordDatabaseService workRecordDatabaseService,
-            ILogger<WorkEntryViewModel> logger, 
+            ILogger<WorkEntryViewModel> logger,
             ITabNavigationHelper tabNavigator,
             IClientDatabaseService clientDatabaseService,
             IEmployeeDatabaseService employeeDatabaseService)
         {
             WorkDate = DateTime.Today;
-            EntryDate = DateTime.Today; 
+            EntryDate = DateTime.Today;
             IsEntryDateDifferent = false;
             _workRecordDatabaseService = workRecordDatabaseService;
             _logger = logger;
             _clientDatabaseService = clientDatabaseService;
             _employeeDatabaseService = employeeDatabaseService;
-            _tabNavigator=tabNavigator;
+            _tabNavigator = tabNavigator;
 
             InitializeMessaging();
-           // Initialize search timers with debounce delay
+            // Initialize search timers with debounce delay
             _clientSearchTimer = new System.Timers.Timer(SearchDelayMilliseconds) { AutoReset = false };
             _clientSearchTimer.Elapsed += OnClientSearchTimerElapsed;
 
@@ -132,11 +133,11 @@ namespace ResearchApp.ViewModels
             });
         }
 
-            #endregion
+        #endregion
 
-            #region Client Related Properties
+        #region Client Related Properties
 
-            [ObservableProperty]
+        [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(FilteredClients))]
         private string _clientSearchText = string.Empty;
 
@@ -224,7 +225,7 @@ namespace ResearchApp.ViewModels
         public bool IsEmployeeSelectionFrameVisible => !IsEmployeeSectionFull;
         public bool IsSelectedEmployeesFrameVisible => SelectedEmployees.Any();
 
-        public bool IsEmployeeSearchEnabled =>int.TryParse(NumberOfEmployees, out int target) && SelectedEmployees.Count < target;
+        public bool IsEmployeeSearchEnabled => int.TryParse(NumberOfEmployees, out int target) && SelectedEmployees.Count < target;
 
         public bool IsEmployeeSearchCollectionViewEnabled => IsEmployeeSearchEnabled && FilteredEmployees.Any();
 
@@ -250,7 +251,7 @@ namespace ResearchApp.ViewModels
         [Range(0.1, double.MaxValue, ErrorMessage = "Quantity must be positive")]
         private double? _quantityCompleted;
 
-     
+
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsFormValid))]
@@ -273,7 +274,7 @@ namespace ResearchApp.ViewModels
         [ObservableProperty]
         [Range(0, 100, ErrorMessage = "Commission must be 0-100%")]
         private double _commissionRate = 0;
-       
+
         [ObservableProperty]
         [Range(0.1, double.MaxValue, ErrorMessage = "Quantity must be positive")]
         private double _workQuantity;
@@ -456,7 +457,7 @@ namespace ResearchApp.ViewModels
         #endregion
 
         #region Job Commands
-     
+
         [RelayCommand]
         private async Task LoadJobs()
         {
@@ -505,11 +506,11 @@ namespace ResearchApp.ViewModels
             try
             {
                 _logger.LogInformation("Loading employees...");
-                var employees = await _employeeDatabaseService.GetAllEmployeesAsync(); 
+                var employees = await _employeeDatabaseService.GetAllEmployeesAsync();
                 AllEmployees = new ObservableCollection<Employee>(employees);
 
                 FilterEmployees();
-               _logger.LogInformation($"Loaded {employees.Count} employees");
+                _logger.LogInformation($"Loaded {employees.Count} employees");
             }
             catch (Exception ex)
             {
@@ -531,7 +532,7 @@ namespace ResearchApp.ViewModels
         {
             if (employee != null)
                 SelectedEmployees.Remove(employee);
-                UpdateEmployeeDependentProperties();
+            UpdateEmployeeDependentProperties();
 
         }
 
@@ -580,7 +581,7 @@ namespace ResearchApp.ViewModels
 
         private void OnEmployeeSearchTimerElapsed(object? sender, ElapsedEventArgs e)
         {
-           MainThread.BeginInvokeOnMainThread(FilterEmployees);
+            MainThread.BeginInvokeOnMainThread(FilterEmployees);
         }
         private void UpdateEmployeeDependentProperties()
         {
@@ -608,7 +609,7 @@ namespace ResearchApp.ViewModels
         #endregion
 
         #region Work Entry Commands
-  
+
         [RelayCommand]
         private void SaveWorkDetails()
         {
@@ -719,7 +720,7 @@ namespace ResearchApp.ViewModels
 
                 _logger.LogInformation($"WorkRecord and employee relationships saved successfully with ID: {savedWorkRecordId}");
 
-             
+
                 await Shell.Current.DisplayAlert("Success", "Work record saved successfully", "OK");
 
                 // Reset the form
@@ -761,7 +762,7 @@ namespace ResearchApp.ViewModels
             LoadClientsCommand.Execute(null);
             LoadEmployeesCommand.Execute(null);
         }
-     
+
 
         [RelayCommand]
         private async Task Cancel()
@@ -769,7 +770,7 @@ namespace ResearchApp.ViewModels
             _logger.LogInformation("Canceling work entry");
             await Shell.Current.GoToAsync("..");
         }
-    
-            #endregion
-        }
+
+        #endregion
+    }
 }

@@ -2,11 +2,424 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ResearchApp.Views.Settings"
-             Title="Settings">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:converters="clr-namespace:ResearchApp.Utils"
+             Title="Settings"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <converters:StringToBoolConverter x:Key="StringToBoolConverter" />
+
+        <ResourceDictionary>
+            <Color x:Key="PrimaryColor">#2C3E50</Color>
+            <Color x:Key="SecondaryColor">#34495E</Color>
+            <Color x:Key="AccentColor">#3498DB</Color>
+            <Color x:Key="SuccessColor">#27AE60</Color>
+            <Color x:Key="WarningColor">#F39C12</Color>
+            <Color x:Key="PageBackgroundColor">#F8F9FA</Color>
+            <Color x:Key="CardBackgroundColor">#FFFFFF</Color>
+            <Color x:Key="BorderColor">#E9ECEF</Color>
+            <Color x:Key="TextPrimary">#2C3E50</Color>
+            <Color x:Key="TextSecondary">#6C757D</Color>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+            </Style>
+
+            <Style x:Key="SettingLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="ModernFrame" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackgroundColor}" />
+                <Setter Property="BorderColor" Value="{StaticResource BorderColor}" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="20" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Shadow" Value="{StaticResource ShadowMedium}" />
+            </Style>
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AccentColor}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="48" />
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource SecondaryColor}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="48" />
+            </Style>
+
+            <Style x:Key="PickerStyle" TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TitleColor" Value="{StaticResource TextSecondary}" />
+            </Style>
+
+            <Style x:Key="SwitchStyle" TargetType="Switch">
+                <Setter Property="OnColor" Value="{StaticResource AccentColor}" />
+                <Setter Property="ThumbColor" Value="White" />
+            </Style>
+
+            <Shadow x:Key="ShadowMedium" Radius="12" Opacity="0.1" Offset="0,4" Brush="{StaticResource BorderColor}" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="24">
+
+            <!-- Header Section -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Settings" 
+                           FontSize="28" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryColor}" />
+                    <Label Text="Customize your application experience" 
+                           FontSize="14" 
+                           TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <ActivityIndicator Grid.Column="1" 
+                                 IsRunning="{Binding IsLoading}" 
+                                 IsVisible="{Binding IsLoading}"
+                                 Color="{StaticResource AccentColor}" />
+            </Grid>
+
+            <!-- Status Message -->
+            <Frame Style="{StaticResource ModernFrame}" 
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringToBoolConverter}}"
+                   BackgroundColor="{StaticResource AccentColor}"
+                   Opacity="0.125">
+                <Label Text="{Binding StatusMessage}" 
+                       TextColor="{StaticResource AccentColor}" 
+                       FontSize="14"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Settings Sections in a Grid for better layout -->
+            <Grid ColumnDefinitions="*" RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="16">
+
+                <!-- Period/Date Settings -->
+                <Frame Grid.Row="0" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="📅 Period &amp; Date" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Default Period" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding PeriodOptions}" 
+                                    SelectedItem="{Binding DefaultPeriod}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Remember Last Period" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding RememberLastSelectedPeriod}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Date Format" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding DateFormatOptions}" 
+                                    SelectedItem="{Binding SelectedDateFormat}" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Show Day of Week" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="3" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowDayOfWeekInDates}" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Display Settings -->
+                <Frame Grid.Row="1" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="💎 Display" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto,auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Currency Symbol" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    Title="Select Currency"
+                                    ItemsSource="{Binding CurrencySymbols}"
+                                    SelectedItem="{Binding SelectedCurrencySymbol}"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Currency Format" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding CurrencyFormatOptions}" 
+                                    SelectedItem="{Binding SelectedCurrencyFormat}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Symbol Before Amount" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowCurrencySymbolBeforeAmount}" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Decimal Places (Amounts)" Style="{StaticResource SettingLabel}" />
+                            <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding DecimalPlacesForAmounts}" 
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Start"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextPrimary}" />
+                                <Stepper Grid.Column="1"
+                                        Value="{Binding DecimalPlacesForAmounts}" 
+                                        Minimum="0" 
+                                        Maximum="4" 
+                                        Increment="1" />
+                            </Grid>
+
+                            <Label Grid.Row="4" Grid.Column="0" Text="Decimal Places (Quantities)" Style="{StaticResource SettingLabel}" />
+                            <Grid Grid.Row="4" Grid.Column="1" ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding DecimalPlacesForQuantities}" 
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Start"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextPrimary}" />
+                                <Stepper Grid.Column="1"
+                                        Value="{Binding DecimalPlacesForQuantities}" 
+                                        Minimum="0" 
+                                        Maximum="4" 
+                                        Increment="1" />
+                            </Grid>
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Data Loading Settings -->
+                <Frame Grid.Row="2" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="⚡ Data Loading" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Auto Refresh Data" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding AutoRefreshData}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Refresh Interval" 
+                                   Style="{StaticResource SettingLabel}"
+                                   IsVisible="{Binding AutoRefreshData}" />
+                            <Picker Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding RefreshIntervalOptions}" 
+                                    SelectedItem="{Binding AutoRefreshIntervalMinutes}"
+                                    IsVisible="{Binding AutoRefreshData}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Show Loading Indicators" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowLoadingIndicators}" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Cache Client Data" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="3" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding CacheClientData}" />
+
+                            <Label Grid.Row="4" Grid.Column="0" Text="Cache Expiration" 
+                                   Style="{StaticResource SettingLabel}"
+                                   IsVisible="{Binding CacheClientData}" />
+                            <Entry Grid.Row="4" Grid.Column="1" 
+                                   Style="{StaticResource EntryStyle}"
+                                   Text="{Binding CacheExpirationMinutes}" 
+                                   Keyboard="Numeric"
+                                   IsVisible="{Binding CacheClientData}" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Client Statistics Settings -->
+                <Frame Grid.Row="3" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="📊 Client Statistics" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Default Sort Order" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding SortOrderOptions}" 
+                                    SelectedItem="{Binding DefaultSortOrder}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Sort Descending" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding SortDescending}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Show Zero Earnings" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowZeroEarningsClients}" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Max Clients to Display" Style="{StaticResource SettingLabel}" />
+                            <Entry Grid.Row="3" Grid.Column="1" 
+                                   Style="{StaticResource EntryStyle}"
+                                   Text="{Binding MaxClientsToDisplay}" 
+                                   Keyboard="Numeric" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Navigation Settings -->
+                <Frame Grid.Row="4" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="🧭 Navigation" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Show Breadcrumbs" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowNavigationBreadcrumbs}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Remember Last Client" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding RememberLastViewedClient}" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Notification Settings -->
+                <Frame Grid.Row="5" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="🔔 Notifications" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Show Status Messages" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowStatusMessages}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Show Success Notifications" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowSuccessNotifications}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Show Error Notifications" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding ShowErrorNotifications}" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Notification Duration" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="3" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding NotificationDurationOptions}" 
+                                    SelectedItem="{Binding NotificationDurationSeconds}" />
+
+                            <Button Grid.Row="4" Grid.Column="1"
+                                    Text="Test Notification" 
+                                    Command="{Binding TestNotificationCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    HorizontalOptions="Start" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Performance Settings -->
+                <Frame Grid.Row="6" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="🚀 Performance" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Debug Logging" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding EnableDebugLogging}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Lazy Loading" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding UseLazyLoading}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Page Size" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="2" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding PageSizeOptions}" 
+                                    SelectedItem="{Binding PageSize}" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Export Settings -->
+                <Frame Grid.Row="7" Style="{StaticResource ModernFrame}">
+                    <StackLayout Spacing="16">
+                        <Label Text="📤 Export" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,2*" RowDefinitions="auto,auto,auto" RowSpacing="12">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Default Export Format" Style="{StaticResource SettingLabel}" />
+                            <Picker Grid.Row="0" Grid.Column="1" 
+                                    Style="{StaticResource PickerStyle}"
+                                    ItemsSource="{Binding ExportFormatOptions}" 
+                                    SelectedItem="{Binding DefaultExportFormat}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Include Headers" Style="{StaticResource SettingLabel}" />
+                            <Switch Grid.Row="1" Grid.Column="1" 
+                                    Style="{StaticResource SwitchStyle}"
+                                    HorizontalOptions="Start"
+                                    IsToggled="{Binding IncludeHeadersInExport}" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Export Date Format" Style="{StaticResource SettingLabel}" />
+                            <Entry Grid.Row="2" Grid.Column="1" 
+                                   Style="{StaticResource EntryStyle}"
+                                   Text="{Binding ExportDateFormat}" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+            </Grid>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,16,0,0">
+                <Button Grid.Column="0" 
+                        Text="Save Settings" 
+                        Command="{Binding SaveSettingsCommand}"
+                        Style="{StaticResource PrimaryButton}" />
+
+                <Button Grid.Column="1" 
+                        Text="Reset to Defaults" 
+                        Command="{Binding ResetToDefaultsCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+            </Grid>
+            <!-- Unsaved Changes Indicator -->
+            <Frame Style="{StaticResource ModernFrame}" 
+                   IsVisible="{Binding HasUnsavedChanges}"
+                   BackgroundColor="{StaticResource WarningColor}"
+                   BorderColor="{StaticResource WarningColor}">
+                <Label Text="⚠️ You have unsaved changes" 
+                       TextColor="{StaticResource WarningColor}" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+            </Frame>
+        </StackLayout>
+    </ScrollView>
 </ContentPage>

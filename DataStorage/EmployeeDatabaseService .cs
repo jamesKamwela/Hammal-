@@ -1,3 +1,4 @@
+
 ﻿using Microsoft.Extensions.Logging;
 using ResearchApp.Exceptions;
 using ResearchApp.Models;
@@ -152,7 +153,7 @@ namespace ResearchApp.DataStorage
                 var employeeWorkRecordMapping = _database.GetConnection().GetMapping(typeof(EmployeeWorkRecord));
                 var workRecordMapping = _database.GetConnection().GetMapping(typeof(WorkRecord));
 
-              
+
 
                 // EmployeeWorkRecord indexes for foreign keys and common queries
                 // Note: Changed AddedDate to AddedDateTicks since that's the actual column name
@@ -314,7 +315,7 @@ namespace ResearchApp.DataStorage
                 throw new DatabaseOperationException($"Failed to update employee '{employee.Name}' with ID {employee.Id}", ex);
             }
         }
-        public async Task<List<T>> GetAllAsync<T>(bool loadChildren = false) where T : IEntity,new()
+        public async Task<List<T>> GetAllAsync<T>(bool loadChildren = false) where T : IEntity, new()
         {
             await InitializeAsync();
             try
@@ -450,9 +451,9 @@ namespace ResearchApp.DataStorage
             {
                 // Get date range based on period parameter
                 var (startDate, endDate) = GetDateRange(period);
-                var startDateTicks = startDate.Ticks; 
+                var startDateTicks = startDate.Ticks;
                 var endDateTicks = endDate.Ticks;
-            
+
 
                 var relationships = await _database.Table<EmployeeWorkRecord>()
                     .Where(ewr => ewr.AddedDateTicks >= startDateTicks && ewr.AddedDateTicks <= endDateTicks)
@@ -519,8 +520,9 @@ namespace ResearchApp.DataStorage
                 return new List<int>();
             }
         }
-        public async Task<List<Employee>> GetEmployeesPerPeriodAsync(bool includeDetails = false, CancellationToken cancellationToken = default, 
-           string period = "Current Week"){
+        public async Task<List<Employee>> GetEmployeesPerPeriodAsync(bool includeDetails = false, CancellationToken cancellationToken = default,
+           string period = "Current Week")
+        {
             await InitializeAsync();
             if (_database == null) throw new InvalidOperationException("Database not initialized");
             try
@@ -538,7 +540,7 @@ namespace ResearchApp.DataStorage
                     .Select(ewr => ewr.EmployeeId)
                     .Distinct()
                     .ToList();
-                
+
                 Debug.WriteLine($"Found {activeEmployeeIds.Count} active employees");
                 if (activeEmployeeIds.Count == 0)
                     return new List<Employee>();
@@ -554,19 +556,20 @@ namespace ResearchApp.DataStorage
                     .OrderBy(e => e.Name)
                     .ToListAsync();
 
-            
-    }
-    catch (Exception ex) when (ex is not OperationCanceledException)
-    {
-        _logger.LogError(ex, "Error fetching active employees for period: {Period}", period);
-        throw new DatabaseOperationException("Failed to retrieve active employees", ex);
-    }
-}
+
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogError(ex, "Error fetching active employees for period: {Period}", period);
+                throw new DatabaseOperationException("Failed to retrieve active employees", ex);
+            }
+        }
         #endregion
 
         #region EmployeeWorkRecord Operations
-        public async Task<int> SaveEmployeeWorkRecordAsync(EmployeeWorkRecord record, SQLiteConnection transaction = null) { 
-        
+        public async Task<int> SaveEmployeeWorkRecordAsync(EmployeeWorkRecord record, SQLiteConnection transaction = null)
+        {
+
             await InitializeAsync();
             if (record == null)
             {
@@ -610,7 +613,7 @@ namespace ResearchApp.DataStorage
                         return await _database.UpdateAsync(record);
                     }
                 });
-            
+
             }
             catch (SQLiteException ex) when (ex.Result == SQLite3.Result.Constraint)
             {
@@ -669,7 +672,7 @@ namespace ResearchApp.DataStorage
                 return new List<EmployeeWorkRecord>();
             }
         }
-         
+
         public async Task<List<WorkRecord>> GetWorkRecordsForEmployeeAsync(int employeeId)
         {
             if (employeeId <= 0)
@@ -694,7 +697,7 @@ namespace ResearchApp.DataStorage
                     return new List<WorkRecord>();
                 }
 
-   
+
                 // Get work records by IDs
                 var workRecords = await _database.Table<WorkRecord>()
                                                  .Where(wr => workRecordIds.Contains(wr.Id))
@@ -767,7 +770,7 @@ namespace ResearchApp.DataStorage
             return (startDate, endDate);
         }
 
-     
+
         #endregion
 
         #region Disposal

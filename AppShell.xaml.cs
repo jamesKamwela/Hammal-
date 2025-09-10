@@ -1,3 +1,4 @@
+
 ﻿using ResearchApp.Views;
 
 namespace ResearchApp
@@ -20,7 +21,6 @@ namespace ResearchApp
             Routing.RegisterRoute("ActiveEmployees" , typeof(ActiveEmployees));
             Routing.RegisterRoute("Isvar", typeof(Isvar));
             Routing.RegisterRoute("PendingJobs", typeof(PendingJobs));
-            Routing.RegisterRoute("EmployeeWeeklyJobsList", typeof(EmployeeWeeklyJobsList));
             Routing.RegisterRoute("AddnewJob", typeof(AddnewJob));
             Routing.RegisterRoute("EmployeeJobsData", typeof(EmployeeJobsData));
             Routing.RegisterRoute("ClientWorkRecordsData" , typeof(ClientWorkRecordsData));
@@ -31,3 +31,4 @@ namespace ResearchApp
         }
     }
 }
+

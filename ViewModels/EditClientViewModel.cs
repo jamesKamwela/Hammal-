@@ -74,14 +74,14 @@ namespace ResearchApp.ViewModels
         [NotifyPropertyChangedFor(nameof(IsValid))]
         private string _clientPhone = string.Empty;
 
-       public bool IsValid =>
-            !string.IsNullOrWhiteSpace(ClientName) &&
-            ClientName.Length is >= 3 and <= 100 &&
-            !string.IsNullOrWhiteSpace(ClientAddress) &&
-            ClientAddress.Length is >= 1 and <= 200 &&
-            IsPhoneValid && (ClientName != _originalName ||
-            ClientPhone != _originalPhone ||
-            ClientAddress != _originalAddress);
+        public bool IsValid =>
+             !string.IsNullOrWhiteSpace(ClientName) &&
+             ClientName.Length is >= 3 and <= 100 &&
+             !string.IsNullOrWhiteSpace(ClientAddress) &&
+             ClientAddress.Length is >= 1 and <= 200 &&
+             IsPhoneValid && (ClientName != _originalName ||
+             ClientPhone != _originalPhone ||
+             ClientAddress != _originalAddress);
         public bool IsPhoneValid => ValidatePhone(ClientPhone);
 
         private string _originalName = string.Empty;
@@ -338,7 +338,7 @@ namespace ResearchApp.ViewModels
         [ObservableProperty] private decimal _amount;
         [ObservableProperty] private string _unit = string.Empty;
 
-        public string FormattedAmount =>$"{Amount} TL";
+        public string FormattedAmount => $"{Amount} TL";
     }
 
 

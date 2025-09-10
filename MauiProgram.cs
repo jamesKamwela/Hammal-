@@ -1,9 +1,12 @@
+
 ﻿using CommunityToolkit.Maui;
 using Microcharts.Maui;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using ResearchApp.DataStorage;
 using ResearchApp.Helpers;
+using ResearchApp.Models;
+using ResearchApp.Services;
 using ResearchApp.ViewModels;
 using ResearchApp.Views;
 using System.Diagnostics;
@@ -29,7 +32,7 @@ namespace ResearchApp
             builder.Services.AddLogging(configure =>
             {
                 configure.AddDebug(); // Log to debug output
-                                        // Add other providers as needed
+                                      // Add other providers as needed
             });
 
 
@@ -58,24 +61,29 @@ namespace ResearchApp
 
             try
             {
-                
+
 
                 // Register EmployeeDatabaseService
                 services.AddSingleton<IEmployeeDatabaseService>(provider =>
-                    new EmployeeDatabaseService(Constants.EmployeesDatabasePath,provider.GetRequiredService<ILogger<EmployeeDatabaseService>>()));
+                    new EmployeeDatabaseService(Constants.EmployeesDatabasePath, provider.GetRequiredService<ILogger<EmployeeDatabaseService>>()));
 
                 // Register ClientDatabaseService
                 services.AddSingleton<IClientDatabaseService>(provider =>
-                    new ClientDatabaseService(Constants.ClientsDatabasePath,provider.GetRequiredService<ILogger<ClientDatabaseService>>()));
-                // Register JobDatabaseService
-                services.AddSingleton<IJobDatabaseService>(provider =>
-                    new JobDatabaseService(Constants.ClientsDatabasePath));
-                // Register WorkRecordDatabaseService
-                services.AddSingleton<IWorkRecordDatabaseService>(provider=>
-                                    new WorkRecordDatabaseService(Constants.WorkRecordDatabasePath, provider.GetRequiredService<ILogger<WorkRecordDatabaseService>>()));
+                    new ClientDatabaseService(Constants.ClientsDatabasePath, provider.GetRequiredService<ILogger<ClientDatabaseService>>()));
+             
               
+                // Register WorkRecordDatabaseService
+                services.AddSingleton<IWorkRecordDatabaseService>(provider =>
+                                    new WorkRecordDatabaseService(Constants.WorkRecordDatabasePath, provider.GetRequiredService<ILogger<WorkRecordDatabaseService>>()));
+
 
                 Debug.WriteLine("Database services registered successfully.");
+
+
+                // Register SettingsService
+                services.AddSingleton<ISettingsService, SettingsService>();
+                services.AddSingleton<AppSettings>();
+
             }
             catch (Exception ex)
             {
@@ -87,7 +95,7 @@ namespace ResearchApp
         private static void RegisterViewModels(IServiceCollection services)
         {
 
-         // Register ViewModels
+            // Register ViewModels
             services.AddTransient<ContactsViewModel>();
             services.AddTransient<AddEmployeeViewModel>();
             services.AddTransient<AddClientViewModel>();
@@ -98,7 +106,9 @@ namespace ResearchApp
             services.AddTransient<WorkEntryViewModel>();
             services.AddTransient<PendingJobsViewModel>();
             services.AddTransient<ActiveEmployeesViewModel>();
-            services.AddTransient<EmployeeWeeklyJobsViewModel>();
+            services.AddTransient<SettingsViewModel>();
+
+
             services.AddTransient<AddNewJobViewModel>();
             services.AddTransient<EmployeeJobsDataViewModel>();
             services.AddTransient<ClientWorkRecordsDataViewModel>();
@@ -116,10 +126,11 @@ namespace ResearchApp
 
             services.AddTransient<PendingJobsViewModel>(provider =>
                 new PendingJobsViewModel(
-                    provider.GetRequiredService<ITabNavigationHelper>(), 
+                    provider.GetRequiredService<ITabNavigationHelper>(),
                     provider.GetRequiredService<IWorkRecordDatabaseService>(),
                     provider.GetRequiredService<IClientDatabaseService>(),
                     provider.GetRequiredService<IEmployeeDatabaseService>(),
+                    provider.GetRequiredService<ISettingsService>(),
                     provider.GetRequiredService<ILogger<PendingJobsViewModel>>()
                 ));
 
@@ -133,7 +144,7 @@ namespace ResearchApp
                 provider.GetRequiredService<ILogger<ActiveEmployeesViewModel>>()
                 ));
 
-            services.AddTransient<ClientWorkRecordsDataViewModel>(provider=>
+            services.AddTransient<ClientWorkRecordsDataViewModel>(provider =>
             new ClientWorkRecordsDataViewModel(
                 provider.GetRequiredService<ITabNavigationHelper>(),
                 provider.GetRequiredService<IClientDatabaseService>(),
@@ -146,16 +157,17 @@ namespace ResearchApp
         private static void RegisterPages(IServiceCollection services)
         {
             // Register Pages
-         
+
             services.AddSingleton<TestTabbedPage>();
-            services.AddSingleton<ITabNavigationHelper>(provider =>provider.GetRequiredService<TestTabbedPage>());
+            services.AddSingleton<ITabNavigationHelper>(provider => provider.GetRequiredService<TestTabbedPage>());
+            services.AddSingleton<ISettingsService, SettingsService>();
+
 
 
 
             services.AddTransient<AddEmployee>();
             services.AddTransient<AddClient>();
             services.AddTransient<Dashboard>();
-            services.AddTransient<Settings>();
             services.AddTransient<Profile>();
             services.AddTransient<EditEmployee>();
             services.AddTransient<EditClient>();
@@ -165,7 +177,6 @@ namespace ResearchApp
             services.AddTransient<Isvar>();
             services.AddTransient<PendingJobs>();
             services.AddTransient<ActiveEmployees>();
-            services.AddTransient<EmployeeWeeklyJobsList>();
             services.AddTransient<AddnewJob>();
             services.AddTransient<EmployeeJobsData>();
             services.AddTransient<ClientWorkRecordsData>();
@@ -175,7 +186,7 @@ namespace ResearchApp
 
         }
 
-}
+    }
 
 
 }

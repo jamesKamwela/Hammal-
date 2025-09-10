@@ -33,3 +33,4 @@ namespace ResearchApp.DataStorage
         Task<List<WorkRecord>> GetWorkRecordsForEmployeeAsync(int employeeId);
     }
 }
+

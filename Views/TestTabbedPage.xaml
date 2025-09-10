@@ -5,7 +5,7 @@
              xmlns:views="clr-namespace:ResearchApp.Views"
              xmlns:converters="clr-namespace:ResearchApp.Utils"
              Title="Test Tabbed Page">
-
+  
     <ContentPage.Resources>
         <ResourceDictionary>
             <converters:BoolToColorConverter x:Key="BoolToColorConverter" 
@@ -53,3 +53,4 @@
         <ContentView Grid.Row="1" Content="{Binding SelectedTab.Content}"/>
     </Grid>
 </ContentPage>
+    
